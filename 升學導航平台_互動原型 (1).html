@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>升學導航｜特殊選才・個人申請</title>
+<style>
+:root{--navy:#172554;--blue:#3157d5;--cyan:#dff5f5;--bg:#f5f7fb;--ink:#172033;--muted:#667085;--line:#e5e9f2;--white:#fff;--green:#16866b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#3157d5);color:white;padding:24px max(5vw,20px) 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;font-size:20px;letter-spacing:.5px}.tag{font-size:12px;background:#ffffff22;border:1px solid #ffffff55;padding:6px 10px;border-radius:20px}
+h1{font-size:clamp(26px,4vw,40px);margin:24px 0 8px}.hero p{color:#dbeafe;max-width:680px;line-height:1.7;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}nav button{border:1px solid #ffffff55;background:#ffffff15;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}nav button.active,nav button:hover{background:#fff;color:var(--navy)}
+main{max-width:1200px;margin:24px auto;padding:0 20px}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #17255408}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
+h2{font-size:22px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.metric{font-size:30px;font-weight:800;color:var(--blue)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input,select,textarea{font:inherit;border:1px solid #d8deea;background:#fff;border-radius:10px;padding:10px 12px;width:100%;color:var(--ink)}label{font-size:13px;color:var(--muted);display:block;margin:10px 0 5px}.btn{background:var(--blue);color:white;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}.btn.secondary{background:#edf1ff;color:var(--blue)}.btn.ghost{background:#f2f4f7;color:#344054}.pill{display:inline-block;border-radius:99px;background:#edf1ff;color:#3157d5;padding:5px 9px;font-size:12px;margin:2px}.pill.green{background:#e5f7f0;color:#16866b}.pill.orange{background:#fff1db;color:#9a5a00}
+.progress{height:9px;background:#e8ecf4;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:linear-gradient(90deg,#3157d5,#22b8a5);width:35%}
+.list{display:grid;gap:10px}.item{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}.item p{margin:5px 0}.item .meta{font-size:12px;color:var(--muted)}.check{display:flex;gap:9px;align-items:flex-start}.check input{width:auto;margin-top:4px}.check label{margin:0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+.note{background:#fff8e7;border:1px solid #f5dfab;color:#76531b;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6}
+footer{max-width:1200px;margin:20px auto;padding:10px 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.span8,.span4,.span6{grid-column:span 12}.top{align-items:flex-start;flex-direction:column}table{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="brand">✦ 升學導航 <span style="font-weight:400">/ PathFinder</span></div><span class="tag">台灣大學升學規劃工具・互動原型</span></div>
+<div class="hero"><h1>把升學選擇，變成清楚的行動計畫。</h1><p>依興趣、學習成果與申請管道探索校系；建立目標、追蹤進度、整理備審素材，陪你走完特殊選才與個人申請準備流程。</p></div>
+<nav><button class="active" onclick="show('dashboard',this)">總覽</button><button onclick="show('explore',this)">校系探索</button><button onclick="show('goals',this)">目標規劃</button><button onclick="show('materials',this)">備審資料</button><button onclick="show('timeline',this)">時程與繳件</button></nav>
+</header>
+<main>
+<section id="dashboard" class="view active">
+<div class="grid">
+<div class="card span8"><div class="between"><div><span class="pill green">個人升學工作台</span><h2 style="margin-top:10px">早安，升學規劃者 👋</h2><p class="muted">先把方向找出來，再一步步累積能呈現你的證據。</p></div><div class="metric" id="doneCount">0/5</div></div><div class="progress"><div id="dashProgress"></div></div><div class="muted">入門任務完成率</div><div class="row" style="margin-top:16px"><button class="btn" onclick="show('explore')">開始探索校系</button><button class="btn secondary" onclick="show('goals')">建立升學目標</button></div></div>
+<div class="card span4"><h3>升學管道速覽</h3><p><span class="pill">特殊選才</span>重視特殊才能、經歷、成果與發展潛力。</p><p><span class="pill">個人申請</span>依學測、校系篩選及第二階段審查等規定辦理。</p><p class="muted">資格、採計、名額、日期與上傳規定，務必以當學年度官方簡章為準。</p></div>
+<div class="card span6"><h3>我的下一步</h3><div class="list" id="nextTasks"><div class="item"><b>① 設定興趣領域</b><p class="muted">在「校系探索」選擇感興趣的領域。</p></div><div class="item"><b>② 建立 3 個目標校系</b><p class="muted">比較管道、條件與需要準備的資料。</p></div><div class="item"><b>③ 整理成果證據</b><p class="muted">把作品、競賽、課程成果與反思放入素材庫。</p></div></div></div>
+<div class="card span6"><h3>官方升學入口</h3><p><a href="https://srecruit.moe.edu.tw/" target="_blank">教育部特殊選才招生資訊查詢 ↗</a></p><p><a href="https://www.cac.edu.tw/apply116/query.php" target="_blank">116 學年度個人申請校系分則 ↗</a></p><p><a href="https://collego.edu.tw/" target="_blank">ColleGo! 校系探索 ↗</a></p><p><a href="https://nsdua.moe.edu.tw/" target="_blank">大學多元入學升學網 ↗</a></p></div>
+</div>
+</section>
+<section id="explore" class="view">
+<div class="card"><h2>校系探索與篩選</h2><p class="muted">用興趣、管道與學校關鍵字縮小範圍。示範校系資料供介面展示，最新招生條件請查官方簡章。</p><div class="grid">
+<div class="span4"><label>關鍵字（校名／系名／領域）</label><input id="keyword" placeholder="例如：資訊、設計、臺大" oninput="filterSchools()"></div>
+<div class="span4"><label>招生管道</label><select id="route" onchange="filterSchools()"><option value="">全部</option><option>特殊選才</option><option>個人申請</option></select></div>
+<div class="span4"><label>興趣領域</label><select id="field" onchange="filterSchools()"><option value="">全部領域</option><option>資訊與工程</option><option>理學</option><option>人文社會</option><option>藝術設計</option></select></div>
+</div><div class="list" id="schoolList" style="margin-top:16px"></div></div>
+</section>
+<section id="goals" class="view">
+<div class="grid"><div class="card span6"><h2>新增升學目標</h2><label>學校／系所</label><input id="goalName" placeholder="例如：國立臺灣大學・大氣科學系"><label>申請管道</label><select id="goalRoute"><option>特殊選才</option><option>個人申請</option><option>待確認</option></select><label>目標理由／個人連結</label><textarea id="goalReason" rows="3" placeholder="我為什麼想讀？目前有哪些相關成果？"></textarea><button class="btn" style="margin-top:12px" onclick="addGoal()">加入目標清單</button></div>
+<div class="card span6"><h2>目標校系清單</h2><p class="muted">可以建立志願池、寫下選擇理由，後續再逐一核對條件。</p><div class="list" id="goalList"></div></div>
+<div class="card span12"><h2>目標制定 SMART 小提醒</h2><div class="grid"><div class="span6"><span class="pill">S｜具體</span><p>明確寫出校系、申請管道與想呈現的能力。</p><span class="pill">M｜可衡量</span><p>例如完成作品集、整理 3 項成果、完成面試練習。</p></div><div class="span6"><span class="pill">A｜可行</span><p>依目前時間、資源與學校規定安排進度。</p><span class="pill">R｜有關聯・T｜有期限</span><p>每項準備都連結目標校系，並設定完成日期。</p></div></div></div></div>
+</section>
+<section id="materials" class="view">
+<div class="grid"><div class="card span6"><h2>備審素材資料庫</h2><label>素材名稱</label><input id="matName" placeholder="例如：自主學習專題成果"><label>素材類型</label><select id="matType"><option>課程學習成果</option><option>多元表現</option><option>作品／專題</option><option>競賽／證照</option><option>反思／自傳素材</option><option>其他</option></select><label>成果與反思摘要</label><textarea id="matNote" rows="3" placeholder="做了什麼、遇到什麼問題、學到什麼、能證明什麼能力？"></textarea><button class="btn" style="margin-top:12px" onclick="addMaterial()">新增素材</button></div>
+<div class="card span6"><h2>素材整理清單</h2><div class="list" id="materialList"></div></div>
+<div class="card span12"><h2>備審敘事四步驟</h2><div class="row"><span class="pill">情境／動機</span> → <span class="pill">行動／方法</span> → <span class="pill">成果／證據</span> → <span class="pill">反思／未來連結</span></div><p class="muted">平台協助整理，不代寫或保證錄取；請保留真實經歷、個人聲音與可查證證據。</p></div></div>
+</section>
+<section id="timeline" class="view">
+<div class="grid"><div class="card span8"><h2>申請進度與繳件追蹤</h2><p class="muted">建立任務並勾選完成，適合管理每個校系的不同截止日與文件要求。</p><label>任務名稱</label><input id="taskName" placeholder="例如：確認某校系特殊選才資格"><label>截止日期</label><input id="taskDate" type="date"><label>所屬校系／備註</label><input id="taskNote" placeholder="例如：校系名稱、官方簡章頁碼、上傳平台"><button class="btn" style="margin-top:12px" onclick="addTask()">新增任務</button><div class="list" id="taskList" style="margin-top:16px"></div></div>
+<div class="card span4"><h2>繳件前自我檢查</h2><div class="list" id="checks"><div class="check"><input type="checkbox"><label>資格與報考身分已確認</label></div><div class="check"><input type="checkbox"><label>已閱讀當年度正式簡章</label></div><div class="check"><input type="checkbox"><label>檔案格式、大小與命名符合規定</label></div><div class="check"><input type="checkbox"><label>內容與證明文件一致</label></div><div class="check"><input type="checkbox"><label>已完成官方系統上傳與送出</label></div><div class="check"><input type="checkbox"><label>已保存送出畫面／確認信</label></div></div></div>
+<div class="card span12"><div class="note"><b>重要提醒：</b>此原型不直接替學生向大學送件，也不連接招生系統。正式報名、繳費、上傳及送出，請至各校或招生委員會官方網站完成；招生資料可能更新，務必再次核對。</div></div></div>
+</section>
+</main>
+<footer>升學導航 PathFinder｜前端互動原型（資料存在目前瀏覽器 LocalStorage）｜官方資訊來源：教育部特殊選才招生資訊、大學甄選入學委員會、ColleGo!、大學多元入學升學網。</footer>
+<script>
+const schools=[
+{n:"國立臺灣大學・大氣科學系",r:"特殊選才",f:"理學",t:"氣象、環境、數理探索",d:"官方特殊選才資料列有此系；資格、名額與日期請以當年度簡章為準。",u:"https://srecruit.moe.edu.tw/"},
+{n:"國立臺灣大學・中國文學系",r:"特殊選才",f:"人文社會",t:"閱讀、寫作、文化研究",d:"特殊選才招生資訊平台可查詢校系資料與簡章連結。",u:"https://srecruit.moe.edu.tw/"},
+{n:"國立臺灣藝術大學・工藝設計學系",r:"特殊選才",f:"藝術設計",t:"設計創作、作品集",d:"官方招生資料曾列作品集與學習成效等審查項目；需核對最新簡章。",u:"https://srecruit.moe.edu.tw/"},
+{n:"國立中正大學・心理學系",r:"特殊選才",f:"人文社會",t:"心理、人與社會",d:"可由官方特殊選才入口查詢當年度招生資格與甄選方式。",u:"https://srecruit.moe.edu.tw/"},
+{n:"國立臺灣大學・資訊工程學系",r:"個人申請",f:"資訊與工程",t:"程式、數學、科技",d:"個人申請校系分則可查篩選科目與第二階段規定。",u:"https://www.cac.edu.tw/apply116/query.php"},
+{n:"國立清華大學・電機工程學系",r:"個人申請",f:"資訊與工程",t:"電機、電子、資訊",d:"請至當年度個人申請校系分則確認採計與審查項目。",u:"https://www.cac.edu.tw/apply116/query.php"},
+{n:"國立成功大學・工業設計學系",r:"個人申請",f:"藝術設計",t:"產品設計、創意思考",d:"請至官方校系分則及系所網站核對完整規定。",u:"https://www.cac.edu.tw/apply116/query.php"},
+{n:"國立中正大學・社會福利學系",r:"特殊選才",f:"人文社會",t:"社會議題、服務與研究",d:"以官方特殊選才入口作為資料查詢起點。",u:"https://srecruit.moe.edu.tw/"}
+];
+function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');}
+function filterSchools(){let k=document.getElementById('keyword').value.toLowerCase(),r=document.getElementById('route').value,f=document.getElementById('field').value;let arr=schools.filter(s=>(s.n+s.t+s.f).toLowerCase().includes(k)&&(!r||s.r===r)&&(!f||s.f===f));document.getElementById('schoolList').innerHTML=arr.map(s=>`<div class="item"><div class="between"><b>${s.n}</b><span class="pill">${s.r}</span></div><p>${s.t}</p><p class="meta">${s.d}</p><a target="_blank" href="${s.u}">查看官方招生入口 ↗</a><button class="btn secondary" onclick="quickGoal('${s.n}','${s.r}')" style="float:right">加入目標</button></div>`).join('')||'<p class="muted">沒有符合的結果，試試其他關鍵字。</p>'}
+function get(key){return JSON.parse(localStorage.getItem(key)||'[]')}function put(key,val){localStorage.setItem(key,JSON.stringify(val))}
+function quickGoal(n,r){let a=get('goals');a.push({n,r,reason:'從校系探索加入'});put('goals',a);renderGoals();alert('已加入目標清單')}
+function addGoal(){let n=goalName.value.trim();if(!n)return alert('請輸入校系名稱');let a=get('goals');a.push({n,r:goalRoute.value,reason:goalReason.value});put('goals',a);goalName.value='';goalReason.value='';renderGoals()}
+function renderGoals(){goalList.innerHTML=get('goals').map((x,i)=>`<div class="item"><b>${x.n}</b><span class="pill">${x.r}</span><p class="muted">${x.reason||''}</p><button class="btn ghost" onclick="del('goals',${i},renderGoals)">移除</button></div>`).join('')||'<p class="muted">尚未新增目標校系。</p>'}
+function addMaterial(){let n=matName.value.trim();if(!n)return alert('請輸入素材名稱');let a=get('materials');a.push({n,t:matType.value,note:matNote.value});put('materials',a);matName.value='';matNote.value='';renderMaterials()}
+function renderMaterials(){materialList.innerHTML=get('materials').map((x,i)=>`<div class="item"><b>${x.n}</b><span class="pill">${x.t}</span><p class="muted">${x.note||'尚未補充摘要'}</p><button class="btn ghost" onclick="del('materials',${i},renderMaterials)">移除</button></div>`).join('')||'<p class="muted">尚未新增素材。</p>'}
+function addTask(){let n=taskName.value.trim();if(!n)return alert('請輸入任務名稱');let a=get('tasks');a.push({n,d:taskDate.value,note:taskNote.value,done:false});put('tasks',a);taskName.value='';taskDate.value='';taskNote.value='';renderTasks()}
+function renderTasks(){taskList.innerHTML=get('tasks').map((x,i)=>`<div class="item"><div class="check"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${i},this.checked)"><div><b>${x.n}</b><p class="meta">截止：${x.d||'未設定'}｜${x.note||'無備註'}</p></div></div><button class="btn ghost" onclick="del('tasks',${i},renderTasks)">刪除</button></div>`).join('')||'<p class="muted">尚未建立任務。</p>';let a=get('tasks'),done=a.filter(x=>x.done).length;document.getElementById('doneCount').textContent=done+'/'+Math.max(a.length,5);document.getElementById('dashProgress').style.width=(a.length?done/a.length*100:0)+'%'}
+function toggleTask(i,v){let a=get('tasks');a[i].done=v;put('tasks',a);renderTasks()}
+function del(k,i,fn){let a=get(k);a.splice(i,1);put(k,a);fn()}
+filterSchools();renderGoals();renderMaterials();renderTasks();
+</script>
+</body></html>
